@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Reorder Assistant</title>
+</head>
+<body>
+    <script src="scriptcc_2b.js"></script>
+</body>
+</html>
+
+<script
+
+let itemName = "Tennis Ball";
+let unitCost = 3.50;
+let currentStock = 150;
+let reorderLevel = 90;
+let targetStock = 225;
+let weeklyDeman = 45
+let supplierLeadTimeWeeks = 2
+
+let weeksOfCover = weeklyDemand > 0 ? currentStock / weeklyDemand : Infinity;
+let stockDeficit = Math.max(0, targetStock - currentStock);
+let reorderNow = currentStock <= reorderLevel || weeksOfCover < supplierLeadTimeWeeks; 
+let reorderQuantity = reorderNow ? Math.celi(stockDeficit) : 0;
+let estimatedReorderCost = reorderQuantity * unitCost;
+
+console.log("Item: " + itemName);
+console.log("Weeks of Cover: " + (isFinite(weeksOfCover) ? weelsOfCover.toFixed(2)); 
+console.log("Reorder Now?: " + reorderQuantity);
+console.log("Reorder Quantity: " + reorderQuantity);
+console.log("Estimated Cost: $" + estimatedReorderCost.toFixed(2));
+</script>
